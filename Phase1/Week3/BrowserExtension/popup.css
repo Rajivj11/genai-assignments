@@ -1,0 +1,78 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #17212b;
+  background: #fff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  width: 320px;
+  margin: 0;
+}
+
+.popup { padding: 18px; }
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.brand-mark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 12px;
+  color: #fff;
+  background: #2457a7;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+h1 { margin: 0; font-size: 18px; }
+.brand p { margin: 3px 0 0; color: #687584; font-size: 12px; }
+
+.site-status {
+  overflow: hidden;
+  margin-bottom: 14px;
+  padding: 11px 12px;
+  border: 1px solid #dfe5ec;
+  border-radius: 8px;
+  color: #3a4652;
+  font-size: 12px;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+}
+
+.primary-button {
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 7px;
+  color: #fff;
+  background: #2457a7;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+.primary-button:hover { background: #19478f; }
+.primary-button:disabled { background: #9aa8b8; cursor: not-allowed; }
+
+.privacy-note {
+  margin: 13px 0 0;
+  color: #687584;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.error-message {
+  margin: 10px 0 0;
+  color: #a32323;
+  font-size: 12px;
+}

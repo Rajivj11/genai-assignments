@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API Monitor Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <p class="eyebrow">QA TOOLKIT</p>
+        <h1>API Monitor</h1>
+      </div>
+      <div class="topbar-actions">
+        <div id="monitored-site" class="monitored-site">Connecting to active website…</div>
+        <button id="export-csv" class="button secondary" type="button">Export CSV</button>
+        <button id="clear-history" class="button danger-outline" type="button">Clear history</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+    <section class="summary" aria-label="Request summary">
+      <article class="summary-card">
+        <span class="summary-label">Total requests</span>
+        <strong id="total-count">0</strong>
+        <span class="summary-hint">Captured for this tab</span>
+      </article>
+      <article class="summary-card success-card">
+        <span class="summary-label">Successful</span>
+        <strong id="success-count">0</strong>
+        <span class="summary-hint">HTTP 2xx–3xx</span>
+      </article>
+      <article class="summary-card failed-card">
+        <span class="summary-label">Failed</span>
+        <strong id="failed-count">0</strong>
+        <span class="summary-hint">HTTP 4xx+, network errors</span>
+      </article>
+      <article class="summary-card slow-card">
+        <span class="summary-label">Slow requests</span>
+        <strong id="slow-count">0</strong>
+        <span class="summary-hint">Over 1,000 ms</span>
+      </article>
+    </section>
+
+    <section class="requests-panel">
+      <div class="panel-heading">
+        <div>
+          <h2>API requests</h2>
+          <p>Only metadata from the monitored tab is shown.</p>
+        </div>
+        <span id="last-updated" class="last-updated"></span>
+      </div>
+
+      <div class="filters">
+        <label class="search-control">
+          <span class="visually-hidden">Search API endpoint</span>
+          <input id="endpoint-search" type="search" placeholder="Search endpoint…" autocomplete="off">
+        </label>
+        <label>
+          <span class="visually-hidden">Filter by result</span>
+          <select id="result-filter">
+            <option value="all">All results</option>
+            <option value="success">Successful</option>
+            <option value="failed">Failed</option>
+          </select>
+        </label>
+        <label>
+          <span class="visually-hidden">Filter by HTTP status code</span>
+          <select id="status-filter">
+            <option value="all">All status codes</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Result</th>
+              <th scope="col">Endpoint</th>
+              <th scope="col">Method</th>
+              <th scope="col">Status</th>
+              <th scope="col">Time</th>
+              <th scope="col">Type</th>
+              <th scope="col">Timestamp</th>
+              <th scope="col"><span class="visually-hidden">Details</span></th>
+            </tr>
+          </thead>
+          <tbody id="request-rows"></tbody>
+        </table>
+        <div id="empty-state" class="empty-state">
+          <strong>No API requests yet</strong>
+          <span>Keep this website active and use it normally. Requests will appear here.</span>
+        </div>
+      </div>
+    </section>
+    <p class="privacy-footnote">URLs are sanitized before local storage. Request headers, cookies, passwords, and response bodies are not collected.</p>
+  </main>
+
+  <dialog id="detail-dialog" class="detail-dialog">
+    <div class="dialog-heading">
+      <div>
+        <p class="eyebrow">REQUEST DETAILS</p>
+        <h2 id="detail-title">API request</h2>
+      </div>
+      <button id="close-details" class="icon-button" type="button" aria-label="Close details">×</button>
+    </div>
+    <dl id="detail-fields" class="detail-fields"></dl>
+    <p class="response-note">Response body and sensitive headers are intentionally not captured.</p>
+  </dialog>
+
+  <script src="storage.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

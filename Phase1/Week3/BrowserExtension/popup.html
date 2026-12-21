@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API Monitor</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">API</span>
+      <div>
+        <h1>API Monitor</h1>
+        <p>Active website monitoring</p>
+      </div>
+    </div>
+    <div id="site-status" class="site-status" aria-live="polite">
+      Checking active website…
+    </div>
+    <button id="open-dashboard" class="primary-button" type="button">Open dashboard</button>
+    <p class="privacy-note">Request metadata is stored locally. Headers and response bodies are never collected.</p>
+    <p id="error-message" class="error-message" role="alert" hidden></p>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
